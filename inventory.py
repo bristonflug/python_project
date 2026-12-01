@@ -1,5 +1,6 @@
 import csv
 
+# Load item prices, quantities, and reorder levels from CSV.
 def load_inventory():
     inventory = {}
 
@@ -17,7 +18,7 @@ def load_inventory():
 
     return inventory
 
-
+# Save the current inventory to CSV.
 def save_inventory(inventory):
     with open("inventory.csv", "w", newline="") as file:
         writer = csv.writer(file)
@@ -32,18 +33,18 @@ def save_inventory(inventory):
                 details["reorder"]
             ])
 
-
+# Display every inventory item and its details.
 def view_inventory(inventory):
     print("\nCurrent inventory")
 
     for item in inventory:
         print("Item:", item)
-        print("Price: $" + str(inventory[item]["price"]))
+        print("Price: $" + str(round(inventory[item]["price"], 2)))
         print("Quantity in stock:", inventory[item]["qty"])
         print("Reorder level:", inventory[item]["reorder"])
         print()
 
-
+# Check that text contains one to nine ordinary digits.
 def valid_digits(text):
     if text == "" or len(text) > 9:
         return False
@@ -54,7 +55,7 @@ def valid_digits(text):
 
     return True
 
-
+# Check that a date is valid and written as YYYY-MM-DD.
 def valid_date(date):
     parts = date.split("-")
     if len(parts) != 3:
@@ -83,7 +84,6 @@ def valid_date(date):
 
     return day >= 1 and day <= days_in_month[month - 1]
 
-
 # Ask for a whole-number quantity within the allowed range.
 def read_quantity(prompt, minimum):
     while True:
@@ -96,7 +96,7 @@ def read_quantity(prompt, minimum):
 
         print("Enter a whole number from", minimum, "to 10000.")
 
-
+# Restock an existing item or add a new item.
 def add_item(inventory):
     item = input("Item name: ").strip().lower()
 
@@ -138,7 +138,7 @@ def add_item(inventory):
 
         print("Added", item, "to inventory.")
 
-
+# Load saved sales into a list of dictionaries.
 def load_sales():
     sales = []
 
@@ -157,7 +157,7 @@ def load_sales():
 
     return sales
 
-
+# Save all recorded sales to CSV.
 def save_sales(sales):
     with open("sales.csv", "w", newline="") as file:
         writer = csv.writer(file)
@@ -171,7 +171,7 @@ def save_sales(sales):
                 sale["total"]
             ])
 
-
+# Validate a sale, reduce stock, and record the transaction.
 def record_sale(inventory, sales):
     item = input("Item sold: ").strip().lower()
     if item not in inventory:
@@ -207,7 +207,8 @@ def record_sale(inventory, sales):
 
     inventory[item]["qty"] = inventory[item]["qty"] - quantity
     sales.append(sale)
-    print("Sale recorded. Total ($):", total)
+    print("Sale recorded. Total ($):", round(total, 2))
+    print("Remaining stock for", item, ":", inventory[item]["qty"])
 
 # Display items whose stock is at or below their reorder level.
 def low_stock_alerts(inventory):
@@ -223,3 +224,4 @@ def low_stock_alerts(inventory):
 
     if low_count == 0:
         print("All items are above their reorder levels.")
+

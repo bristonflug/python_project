@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 
+# Calculate the total units sold for each item.
 def group_units_by_item(sales):
     totals = {}
 
@@ -13,7 +14,7 @@ def group_units_by_item(sales):
 
     return totals
 
-
+# Display sales totals, averages, best sellers, and item totals.
 def show_report(sales):
     if len(sales) == 0:
         print("No sales recorded yet.")
@@ -52,7 +53,7 @@ def show_report(sales):
     for item in units_by_item:
         print(item, "-", units_by_item[item], "units")
 
-
+# Calculate the total units sold on each recorded date.
 def group_units_by_day(sales):
     totals = {}
 
@@ -66,23 +67,32 @@ def group_units_by_day(sales):
 
     return totals
 
-
+# Display and save charts of sales by item and date.
+# Display and save charts of sales by item and date.
 def show_charts(sales):
     if len(sales) == 0:
         print("No sales recorded yet. Record a sale first.")
         return
 
+    recorded_dates = []
+
+    for sale in sales:
+        recorded_dates.append(sale["date"])
+
+    recorded_dates.sort()
+    date_range = recorded_dates[0] + " to " + recorded_dates[-1]
+
     units_by_item = group_units_by_item(sales)
     items = []
     item_units = []
-
+    
     for item in units_by_item:
         items.append(item)
         item_units.append(units_by_item[item])
 
     plt.figure()
     plt.bar(items, item_units)
-    plt.title("The Grill - Units Sold by Item")
+    plt.title("The Grill - Units Sold by Item\n" + date_range)
     plt.xlabel("Menu item")
     plt.ylabel("Units sold")
     plt.xticks(rotation=30)
@@ -105,7 +115,7 @@ def show_charts(sales):
 
     plt.figure()
     plt.plot(dates, daily_units, marker="o")
-    plt.title("The Grill - Units Sold by Day")
+    plt.title("The Grill - Units Sold by Day\n" + date_range)
     plt.xlabel("Date")
     plt.ylabel("Units sold")
     plt.xticks(rotation=45)

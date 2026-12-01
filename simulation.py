@@ -10,6 +10,7 @@ TRIALS = 1000
 REORDER_LEVELS = [5, 10, 15, 20, 25]  
 SHORTAGE_TARGET = 0.5       
 
+# Simulate a month and return the number of shortage days.
 def simulate_month(reorder_level):
     stock = STARTING_STOCK
     shortage_days = 0
@@ -28,6 +29,7 @@ def simulate_month(reorder_level):
 
     return shortage_days
 
+# Calculate average shortage days across many simulated months.
 def average_shortage_days(reorder_level, trials):
     total_shortage_days = 0
 
@@ -36,7 +38,7 @@ def average_shortage_days(reorder_level, trials):
 
     return total_shortage_days / trials
 
-
+# Compare reorder levels, recommend one, and chart the results.
 def run_simulation():
     results = []
 
@@ -69,7 +71,11 @@ def run_simulation():
         print("This is the lowest tested level that met the shortage target.")
     plt.figure()
     plt.bar(REORDER_LEVELS, results)
-    plt.title("The Grill - Burger Reorder Levels")
+    plt.title(
+        "The Grill - Burger Reorder Levels\n"
+        + str(TRIALS) + " Simulated "
+        + str(DAYS) + "-Day Months per Level"
+    )
     plt.xlabel("Reorder level (burgers remaining)")
     plt.ylabel("Average shortage days per 30-day month")
     plt.xticks(REORDER_LEVELS)

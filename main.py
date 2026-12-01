@@ -2,6 +2,7 @@ import inventory
 import reports
 import simulation
 
+# Display the numbered menu options for The Grill.
 def show_menu():
     print("\nThe Grill - Sales and Inventory Manager")
     print("1. View inventory")
