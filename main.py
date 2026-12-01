@@ -29,7 +29,7 @@ while choice != "7":
     elif choice == "3":
         inventory.record_sale(items, sales)
     elif choice == "4":
-        print("Coming soon")
+        inventory.low_stock_alerts(items)
     elif choice == "5":
         reports.show_report(sales)
     elif choice == "6":

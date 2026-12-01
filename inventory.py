@@ -84,17 +84,17 @@ def valid_date(date):
     return day >= 1 and day <= days_in_month[month - 1]
 
 
+# Ask for a whole-number quantity within the allowed range.
 def read_quantity(prompt, minimum):
     while True:
         text = input(prompt).strip()
 
         if valid_digits(text):
             quantity = int(text)
-            if quantity >= minimum:
+            if quantity >= minimum and quantity <= 10000:
                 return quantity
 
-        print("Enter a whole number with up to 9 digits.")
-        print("The smallest allowed quantity is", minimum)
+        print("Enter a whole number from", minimum, "to 10000.")
 
 
 def add_item(inventory):
@@ -106,6 +106,11 @@ def add_item(inventory):
 
     if item in inventory:
         quantity = read_quantity("How many units are you adding? ", 1)
+
+        if inventory[item]["qty"] + quantity > 10000:
+            print("Total stock cannot exceed 10000 units.")
+            return
+
         inventory[item]["qty"] = inventory[item]["qty"] + quantity
         print("Updated stock for", item, "is", inventory[item]["qty"])
     else:
@@ -116,10 +121,10 @@ def add_item(inventory):
 
             if valid_digits(digits):
                 price = float(price_text)
-                if price > 0:
+                if price > 0 and price <= 1000:
                     break
 
-            print("Enter a price greater than zero using up to 9 digits.")
+            print("Enter a price greater than zero and no more than $1000.")
             price_text = input("Price: ").strip()
 
         quantity = read_quantity("Starting quantity: ", 0)
@@ -204,3 +209,17 @@ def record_sale(inventory, sales):
     sales.append(sale)
     print("Sale recorded. Total ($):", total)
 
+# Display items whose stock is at or below their reorder level.
+def low_stock_alerts(inventory):
+    print("\n--- Low-Stock Alerts ---")
+    low_count = 0
+
+    for item in inventory:
+        if inventory[item]["qty"] <= inventory[item]["reorder"]:
+            print(item)
+            print("  Quantity in stock:", inventory[item]["qty"])
+            print("  Reorder level:", inventory[item]["reorder"])
+            low_count = low_count + 1
+
+    if low_count == 0:
+        print("All items are above their reorder levels.")
